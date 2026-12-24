@@ -48,3 +48,7 @@ Open http://localhost:8000. Use the arrow keys to spin and tilt the cube, and pr
 ## Porting existing code?
 
 Use [blood-anything](https://github.com/vincentkoc/blood-anything). It translates functions from other languages to Blood and checks that they behave the same. Its skill inspired the layout of this one. The two projects are not affiliated with each other or with the Blood authors.
+
+## Licence
+
+[MIT](LICENSE)
