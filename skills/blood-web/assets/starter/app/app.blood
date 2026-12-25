@@ -29,7 +29,8 @@ pub fn g_step(mut s: [f32], input: [f32], frame: f32) {
 /// Uniforms for the frame: a column-major view-projection matrix, then a model rotation as sin and cos.
 @export("g_frame")
 pub fn g_frame(s: [f32], aspect: f32, mut u: [f32]) {
-    let f = 1.8f32
+    // Upright phones are narrow: widen the view so the scene still fits across.
+    let f = if aspect < 1.0 { 1.8f32 * aspect } else { 1.8f32 }
     let near = 0.1f32
     let far = 50.0f32
     for i in 0..20u64 { u[i] = 0.0 }

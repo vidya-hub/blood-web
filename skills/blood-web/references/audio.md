@@ -15,6 +15,7 @@ A 384-tap convolution on two channels, five extra engines, echoes and a full mus
 ## Making it convincing
 
 - **Model the cause.** Stacked sine waves sound like a toy. For an engine, send one pressure pulse per cylinder firing through resonant pipes, with small differences between cylinders. Uneven timing between banks gives the burble.
+- **Match the machine.** A slow three-cylinder diesel needs separate, slightly uneven thumps. The same code at a car's engine speed sounds like a car.
 - **Add short noise reflections.** Convolving with a brief decaying burst of filtered noise makes a tone sound like metal and air.
 - **Place other sources.** Pan them, dull them with distance, and shift their pitch by closing speed.
 - **Start pulses at their exact time inside a sample**, and round the corners of sawtooth waves. Both remove harsh digital noise.

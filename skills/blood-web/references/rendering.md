@@ -33,13 +33,24 @@ Get the first two right before adding the others.
 | A pattern missing from one side of a sign | The test used the world normal on a rotated object. Test in object space. |
 | Holes or lit insides on curved bodywork | Flipped normals, or a cut-out that reaches past its panel. Take normals from the surface directions, not from a guess about which way is out. |
 | Text on a model is unreadable or glows | Albedo too bright under HDR. Keep white paint near 0.55. |
+| A large dark rectangle on the ground or water | Points outside the shadow map count as shaded. Test depth as well as the sides, and fade at the edge. |
+| A moving light leaves separate dots | One sprite per time step. Stretch each along its velocity until they overlap. |
 | Letters or arrows mirrored | The two faces need opposite horizontal directions. |
 
 Change one thing, then take a screenshot from the same camera.
 
+## Worn materials without image files
+
+Generate a few tileable layers at load, such as wood grain, chipped paint and rust, and mix them in the shader. Let wear follow a cause: paint goes first at seams and edges, rust runs down from nails, weed grows at the waterline. Even noise over everything looks like dirt, not age. Say that the textures are generated if the user asked for real ones.
+
 ## Frame time
 
 - Measure real GPU cost with `gl.readPixels` of one pixel after the frame. That forces the work to finish.
+- **That cost is not a frame rate.** Confirm it live with [../assets/tools/live.mjs](../assets/tools/live.mjs). Swell cost 14 to 16 ms a frame. It ran at 60 in Chrome and at 30 in an editor's preview pane.
+- If lowering resolution does not help, the limit is elsewhere: simulation, uploads, geometry, or the window itself. Remove one part at a time, and include a control that only clears the canvas.
+- Timer queries around single draws overlap on Apple graphics chips, so their totals mean little.
+- Measure with nothing else running, your own tests included.
 - `requestAnimationFrame` intervals include other tabs, a hidden window and power saving.
 - When lowering resolution to save time, check that it helped. If it did not, something else sets the pace, so put the quality back. Without this check, a page in a throttled tab slides to its ugliest settings.
+- Give that control a lowest level that still looks good. See [mobile.md](mobile.md) for one that also climbs back up.
 - Cap `dt` at 0.1 s, and step physics at a fixed rate inside.

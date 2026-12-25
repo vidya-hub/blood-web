@@ -42,7 +42,8 @@ document.getElementById('start').onclick = async (ev) => {      // Browsers only
 };
 
 function tick(dt, w, h) {
-  const d = Math.min(devicePixelRatio, 2); w ||= Math.max(1, Math.round(canvas.clientWidth * d)); h ||= Math.max(1, Math.round(canvas.clientHeight * d));
+  const d = Math.min(devicePixelRatio, 4); // The screen's real pixels: fewer look soft on a phone.
+  w ||= Math.max(1, Math.round(canvas.clientWidth * d)); h ||= Math.max(1, Math.round(canvas.clientHeight * d));
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   f32(input, 2).set([keys.has('ArrowRight') - keys.has('ArrowLeft'), keys.has('ArrowDown') - keys.has('ArrowUp')]);
   e.g_step(state, sn, input, 2, dt); e.g_frame(state, sn, w / h, uni, 20);

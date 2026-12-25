@@ -9,12 +9,16 @@ Load the module in Bun or Node and call the exports, as the starter's `check.mjs
 - A scripted player finishes the game at more than one skill level. This tests balance as well as rules.
 - Mesh indices stay inside the vertex count.
 - Sound stays clean in every situation.
+- A sudden change of level or weather leaves everything in place.
+
+Split slow suites into parts that take an argument, such as `node boat.mjs gale`, and run them together. Print progress in long runs. A test cut off by a time limit prints nothing, and that is not a pass.
 
 ## Test in a browser
 
 - Use `?manual` and `tick(dt, w, h)` for repeatable frames at any size.
 - To capture a frame, draw and copy the canvas in the same task. WebGL clears it afterwards.
 - Clear held keys on `blur`, or they stick.
+- Test at phone sizes with real touches. See [mobile.md](mobile.md).
 - Test a page that has been loaded before, not only a fresh one. That is where stale caches show up.
 
 ## Record video
@@ -31,12 +35,27 @@ Recording in the user's own browser window slows their machine and breaks if the
 - **One file:** put the module in the page as base64 and inline the script. The game then opens with a double click and needs no server.
 - **A folder:** serve `dist/` with versioned names for the script and module.
 
+## Keep an experiment on its own branch
+
+Commit the plain version on `main` and the feature as one commit on top, on its own branch. Fixes the plain version also needs belong on `main`. Search for leftovers, then build and test both branches. `dist/` holds whichever was built last, so rebuild after switching.
+
 ## Host
 
-Any static host works. Serve only `dist/`. On Vercel, set `outputDirectory` to `dist` and leave the build command empty, because the host has no Blood compiler. After deploying:
+Any static host works. Serve only `dist/`. On Vercel, set `outputDirectory` to `dist` and leave the build command empty, because the host has no Blood compiler. A push to GitHub therefore cannot update the site: build, then deploy.
+
+If git ignores `dist/`, the Vercel command line skips it too. Add a `.vercelignore`, which replaces those rules and uploads only what is needed:
+
+```
+/*
+!/dist
+!/vercel.json
+```
+
+After deploying:
 
 - Fetch the page and the `.wasm` file, and confirm the type is `application/wasm`.
 - Confirm that source and `.env` files return 404.
+- Compare the live files with `dist/`. The old ones can be served for a few seconds after a deploy, so repeat until they agree.
 - Play it from the public address.
 
 `vercel link` writes a token to `.env.local`. Keep it out of git.
